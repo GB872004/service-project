@@ -22,7 +22,7 @@ export const proxy = createProxyMiddleware({
       res.writeHead?.(502, { 'content-type': 'application/json' });
       res.end?.(JSON.stringify({
         success: false,
-        error: { code: 'BAD_GATEWAY', message: `Upstream unavailable: ${err.message}` },
+        error: { code: 'BAD_GATEWAY', message: `Upstream unavailable: ${err.message || (err as any).code}` },
         timestamp: new Date().toISOString(),
       }));
     },

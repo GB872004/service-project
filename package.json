@@ -1,13 +1,19 @@
 {
   "name": "freelance-platform",
   "private": true,
-  "workspaces": ["packages/*", "services/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "build:common": "npm run build -w packages/common",
     "test": "npm test --workspaces --if-present",
-    "up": "docker compose up --build",
-    "down": "docker compose down"
+    "setup": "npm install && npm run build",
+    "dev": "node scripts/dev.js",
+    "dev-token": "node scripts/dev-token.js",
+    "smoke": "node scripts/smoke-test.js"
   },
   "devDependencies": {
     "@nestjs/cli": "^11.0.0",
