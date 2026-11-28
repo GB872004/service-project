@@ -112,5 +112,5 @@ Use the enums from `@app/common` (`MilestoneStatus.APPROVED`, ...), never raw st
 ## Git
 
 - Branch per feature: `member2/project-crud`. Small commits, clear messages.
-- Never commit `.env`. New env var? Add it to `.env.example` with a comment.
+- `.env` is committed and shared. New env var? Add it to both `.env` and `.env.example` with a comment.
 - Changing `@app/common`? It affects everyone: tell the team first.

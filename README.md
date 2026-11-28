@@ -15,7 +15,7 @@ API contracts between members: [docs/contracts.md](docs/contracts.md)
 
 ```powershell
 npm run setup                      # npm install + build every package
-Copy-Item .env.example .env        # then edit secrets if you like
+# .env is in the repo: set POSTGRES_PASSWORD to your local PostgreSQL password
 psql -U postgres -f infra/postgres/init.sql   # creates the 7 databases (once)
 ```
 
