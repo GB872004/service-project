@@ -1,8 +1,10 @@
 import { InternalSecretGuard } from '@app/common';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { ScheduleModule } from '@nestjs/schedule';
 import { APP_GUARD } from '@nestjs/core';
 import { HealthController } from './health/health.controller';
+import { NotificationsModule } from './notifications/notifications.module';
 import { PrismaModule } from './prisma/prisma.module';
 
 const REQUIRED_ENV = ['PORT', 'DATABASE_URL', 'INTERNAL_SECRET'];
@@ -18,7 +20,8 @@ const REQUIRED_ENV = ['PORT', 'DATABASE_URL', 'INTERNAL_SECRET'];
       },
     }),
     PrismaModule,
-    // add your feature modules here
+    ScheduleModule.forRoot(),
+    NotificationsModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: InternalSecretGuard }],

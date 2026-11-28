@@ -16,3 +16,19 @@ datasource db {
 //   updatedAt DateTime @updatedAt @map("updated_at")
 //   @@map("snake_case_plural")
 // No foreign keys to other services' tables: store their ids as plain Uuid columns.
+
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  type      String
+  title     String
+  message   String
+  data      Json?
+  readAt    DateTime? @map("read_at")
+  /// Set for alerts that must not repeat (e.g. one deadline alert per milestone per user per day)
+  dedupeKey String?   @unique @map("dedupe_key")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@index([userId, createdAt])
+  @@map("notifications")
+}
