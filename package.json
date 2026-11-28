@@ -1,0 +1,21 @@
+{
+  "name": "freelance-platform",
+  "private": true,
+  "workspaces": ["packages/*", "services/*", "apps/*"],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:common": "npm run build -w packages/common",
+    "test": "npm test --workspaces --if-present",
+    "up": "docker compose up --build",
+    "down": "docker compose down"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.0",
+    "jest": "^29.7.0",
+    "prisma": "^6.19.0",
+    "ts-jest": "^29.2.5",
+    "typescript": "^5.9.0"
+  }
+}
