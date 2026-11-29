@@ -12,7 +12,11 @@ export function NotificationsPage() {
   const load = useCallback(() => {
     notificationsApi
       .list(page, unreadOnly)
-      .then((r) => { setItems(r.data); setMeta(r.meta); setError(''); })
+      .then((r) => {
+        // Marking items read can remove the current page (unread filter): jump back to the last real page.
+        if (r.meta && page > r.meta.totalPages) return setPage(r.meta.totalPages);
+        setItems(r.data); setMeta(r.meta); setError('');
+      })
       .catch((e) => setError(e.message));
   }, [page, unreadOnly]);
 

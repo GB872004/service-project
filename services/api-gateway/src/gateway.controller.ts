@@ -39,13 +39,16 @@ export class GatewayController {
     const s = SERVICES.find((x) => x.name === name);
     if (!s) throw new NotFoundException(`Unknown service ${name}`);
     const doc: any = await fetch(`${serviceUrl(s)}/docs-json`, { signal: AbortSignal.timeout(3000) })
-      .then((r) => r.json())
-      .catch(() => {
-        throw new NotFoundException(`${name}-service is not running`);
-      });
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+    if (!doc?.openapi) throw new NotFoundException(`${name}-service is not running or has no /docs`);
+    // Through the gateway: paths get /api, auth is the Bearer token, /internal/* is unreachable so hidden.
     doc.servers = [{ url: '/api' }];
     doc.components = { ...doc.components, securitySchemes: { bearer: { type: 'http', scheme: 'bearer' } } };
-    doc.security = [{ bearer: [] }];
+    for (const path of Object.keys(doc.paths ?? {})) {
+      if (path.startsWith('/internal')) delete doc.paths[path];
+      else for (const op of Object.values<any>(doc.paths[path])) op.security = [{ bearer: [] }];
+    }
     return doc;
   }
 
