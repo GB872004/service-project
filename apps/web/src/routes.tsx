@@ -1,6 +1,8 @@
 import { ReactNode } from 'react';
 import { Role } from './auth/AuthContext';
 import { NotificationsPage } from './features/notifications/NotificationsPage';
+import { ProjectDetailsPage } from './features/projects/ProjectDetailsPage';
+import { ProjectsPage } from './features/projects/ProjectsPage';
 import { Placeholder } from './pages/Placeholder';
 
 /**
@@ -10,8 +12,8 @@ import { Placeholder } from './pages/Placeholder';
 export interface AppRoute { path: string; nav?: string; roles?: Role[]; element: ReactNode }
 
 export const ROUTES: AppRoute[] = [
-  { path: '/projects', nav: 'Projects', element: <Placeholder title="Projects dashboard" owner="Member 2" /> },
-  { path: '/projects/:id', element: <Placeholder title="Project details" owner="Member 2" /> },
+  { path: '/projects', nav: 'Projects', element: <ProjectsPage /> },
+  { path: '/projects/:id', element: <ProjectDetailsPage /> },
   { path: '/milestones', nav: 'Milestones', element: <Placeholder title="Milestone dashboard" owner="Member 3" /> },
   { path: '/submissions', nav: 'Submissions', element: <Placeholder title="Submissions" owner="Member 4" /> },
   { path: '/reviews', nav: 'Reviews', roles: ['client'], element: <Placeholder title="Review submissions" owner="Member 4" /> },

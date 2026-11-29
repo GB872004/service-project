@@ -16,3 +16,21 @@ datasource db {
 //   updatedAt DateTime @updatedAt @map("updated_at")
 //   @@map("snake_case_plural")
 // No foreign keys to other services' tables: store their ids as plain Uuid columns.
+
+model Project {
+  id           String    @id @default(uuid()) @db.Uuid
+  title        String
+  description  String    @default("")
+  budget       Float
+  deadline     DateTime?
+  status       String    @default("draft")
+  clientId     String    @map("client_id") @db.Uuid
+  freelancerId String?   @map("freelancer_id") @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@index([clientId])
+  @@index([freelancerId])
+  @@index([status])
+  @@map("projects")
+}

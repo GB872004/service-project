@@ -4,6 +4,7 @@ import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { HealthController } from './health/health.controller';
 import { PrismaModule } from './prisma/prisma.module';
+import { ProjectsModule } from './projects/projects.module';
 
 const REQUIRED_ENV = ['PORT', 'DATABASE_URL', 'INTERNAL_SECRET'];
 
@@ -18,7 +19,7 @@ const REQUIRED_ENV = ['PORT', 'DATABASE_URL', 'INTERNAL_SECRET'];
       },
     }),
     PrismaModule,
-    // add your feature modules here
+    ProjectsModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: InternalSecretGuard }],

@@ -24,6 +24,10 @@
       "value": "http://localhost:3003"
     },
     {
+      "key": "projectUrl",
+      "value": "http://localhost:3004"
+    },
+    {
       "key": "internalSecret",
       "value": "change-me-internal-secret"
     },
@@ -38,6 +42,14 @@
     {
       "key": "userId",
       "value": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "key": "freelancerId",
+      "value": "22222222-2222-4222-8222-222222222222"
+    },
+    {
+      "key": "projectId",
+      "value": ""
     },
     {
       "key": "notificationId",
@@ -369,8 +381,115 @@
       ]
     },
     {
+      "name": "Projects (Member 2)",
+      "item": [
+        {
+          "name": "Create project (client)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const d = pm.response.json().data;",
+                  "if (d && d.id) { pm.collectionVariables.set(\"projectId\", d.id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"E-commerce Website Redesign\",\n  \"description\": \"Redesign storefront and checkout flow.\",\n  \"budget\": 1500,\n  \"deadline\": \"2026-12-31T23:59:59.000Z\"\n}"
+            },
+            "url": "{{baseUrl}}/api/projects"
+          }
+        },
+        {
+          "name": "List / search projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/projects?page=1&limit=10&search=Redesign"
+          }
+        },
+        {
+          "name": "Get project details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/projects/{{projectId}}"
+          }
+        },
+        {
+          "name": "Update project",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"E-commerce Website Redesign v2\",\n  \"budget\": 1800,\n  \"status\": \"active\"\n}"
+            },
+            "url": "{{baseUrl}}/api/projects/{{projectId}}"
+          }
+        },
+        {
+          "name": "Assign freelancer",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"freelancerId\": \"{{freelancerId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/projects/{{projectId}}/assign-freelancer"
+          }
+        },
+        {
+          "name": "Delete project",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/projects/{{projectId}}"
+          }
+        }
+      ]
+    },
+    {
       "name": "Internal (service-to-service, not via gateway)",
       "item": [
+        {
+          "name": "Get project (internal)",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "x-internal-secret",
+                "value": "{{internalSecret}}"
+              }
+            ],
+            "url": "{{projectUrl}}/internal/projects/{{projectId}}"
+          }
+        },
         {
           "name": "Send event",
           "request": {
