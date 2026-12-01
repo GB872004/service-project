@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { IconBell } from '../../ui/Icons';
 import { notificationsApi } from './api';
 
-const POLL_MS = 30_000; // shortcut: polling; switch to SSE/WebSocket if near-instant alerts are ever needed.
+const POLL_MS = 30_000;
 
 export function NotificationBell() {
   const [count, setCount] = useState(0);
@@ -19,8 +20,8 @@ export function NotificationBell() {
   }, []);
 
   return (
-    <Link to="/notifications" className="bell" aria-label={`Notifications, ${count} unread`}>
-      <span aria-hidden="true">🔔</span>
+    <Link to="/notifications" className="bell" aria-label={`Notifications, ${count} unread`} title="Notifications">
+      <IconBell size={17} />
       {count > 0 && <span className="badge" aria-hidden="true">{count > 99 ? '99+' : count}</span>}
     </Link>
   );

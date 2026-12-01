@@ -1,6 +1,9 @@
 import { ReactNode } from 'react';
 import { Role } from './auth/AuthContext';
 import { NotificationsPage } from './features/notifications/NotificationsPage';
+import { AdminUsersPage } from './features/users/AdminUsersPage';
+import { ProfilePage } from './features/users/ProfilePage';
+import { PublicProfilePage } from './features/users/PublicProfilePage';
 import { Placeholder } from './pages/Placeholder';
 
 /**
@@ -17,6 +20,7 @@ export const ROUTES: AppRoute[] = [
   { path: '/reviews', nav: 'Reviews', roles: ['client'], element: <Placeholder title="Review submissions" owner="Member 4" /> },
   { path: '/payments', nav: 'Payments', element: <Placeholder title="Payment dashboard" owner="Member 5" /> },
   { path: '/notifications', element: <NotificationsPage /> },
-  { path: '/profile', nav: 'Profile', element: <Placeholder title="My profile" owner="Member 1" /> },
-  { path: '/admin/users', nav: 'Users', roles: ['admin'], element: <Placeholder title="Admin: users" owner="Member 1" /> },
+  { path: '/profile', nav: 'Profile', element: <ProfilePage /> },
+  { path: '/users/:id', element: <PublicProfilePage /> },
+  { path: '/admin/users', nav: 'Users', roles: ['admin'], element: <AdminUsersPage /> },
 ];

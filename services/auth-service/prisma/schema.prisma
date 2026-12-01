@@ -1,8 +1,8 @@
 // The client is generated INSIDE this service (src/generated/prisma) so services in the
 // monorepo never overwrite each other's client. Import it from './generated/prisma'.
 generator client {
-  provider      = "prisma-client-js"
-  output        = "../src/generated/prisma"
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -10,9 +10,27 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Add your models here. Conventions (see CONTRIBUTING.md):
-//   id        String   @id @default(uuid()) @db.Uuid
-//   createdAt DateTime @default(now()) @map("created_at")
-//   updatedAt DateTime @updatedAt @map("updated_at")
-//   @@map("snake_case_plural")
-// No foreign keys to other services' tables: store their ids as plain Uuid columns.
+model AuthUser {
+  id            String         @id @default(uuid()) @db.Uuid
+  email         String         @unique
+  passwordHash  String         @map("password_hash")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  refreshTokens RefreshToken[]
+
+  @@map("auth_users")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}

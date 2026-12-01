@@ -94,7 +94,8 @@
               "script": {
                 "exec": [
                   "const d = pm.response.json().data;",
-                  "if (d && d.accessToken) { pm.collectionVariables.set(\"accessToken\", d.accessToken); pm.collectionVariables.set(\"refreshToken\", d.refreshToken); }"
+                  "if (d && d.accessToken) { pm.collectionVariables.set(\"accessToken\", d.accessToken); pm.collectionVariables.set(\"refreshToken\", d.refreshToken); }",
+                  "if (d && d.user && d.user.id) { pm.collectionVariables.set(\"userId\", d.user.id); }"
                 ]
               }
             }
@@ -112,7 +113,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"Passw0rd!\",\n  \"name\": \"Jane\",\n  \"role\": \"freelancer\"\n}"
+              "raw": "{\n  \"email\": \"youssef.mahmoud@example.com\",\n  \"password\": \"Passw0rd!\",\n  \"name\": \"Youssef Mahmoud\",\n  \"role\": \"freelancer\"\n}"
             },
             "url": "{{baseUrl}}/api/auth/signup"
           }
@@ -125,7 +126,8 @@
               "script": {
                 "exec": [
                   "const d = pm.response.json().data;",
-                  "if (d && d.accessToken) { pm.collectionVariables.set(\"accessToken\", d.accessToken); pm.collectionVariables.set(\"refreshToken\", d.refreshToken); }"
+                  "if (d && d.accessToken) { pm.collectionVariables.set(\"accessToken\", d.accessToken); pm.collectionVariables.set(\"refreshToken\", d.refreshToken); }",
+                  "if (d && d.user && d.user.id) { pm.collectionVariables.set(\"userId\", d.user.id); }"
                 ]
               }
             }
@@ -143,7 +145,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"Passw0rd!\"\n}"
+              "raw": "{\n  \"email\": \"youssef.mahmoud@example.com\",\n  \"password\": \"Passw0rd!\"\n}"
             },
             "url": "{{baseUrl}}/api/auth/login"
           }
@@ -156,7 +158,8 @@
               "script": {
                 "exec": [
                   "const d = pm.response.json().data;",
-                  "if (d && d.accessToken) { pm.collectionVariables.set(\"accessToken\", d.accessToken); pm.collectionVariables.set(\"refreshToken\", d.refreshToken); }"
+                  "if (d && d.accessToken) { pm.collectionVariables.set(\"accessToken\", d.accessToken); pm.collectionVariables.set(\"refreshToken\", d.refreshToken); }",
+                  "if (d && d.user && d.user.id) { pm.collectionVariables.set(\"userId\", d.user.id); }"
                 ]
               }
             }
@@ -187,7 +190,8 @@
               "script": {
                 "exec": [
                   "const d = pm.response.json().data;",
-                  "if (d && d.accessToken) { pm.collectionVariables.set(\"accessToken\", d.accessToken); pm.collectionVariables.set(\"refreshToken\", d.refreshToken); }"
+                  "if (d && d.accessToken) { pm.collectionVariables.set(\"accessToken\", d.accessToken); pm.collectionVariables.set(\"refreshToken\", d.refreshToken); }",
+                  "if (d && d.user && d.user.id) { pm.collectionVariables.set(\"userId\", d.user.id); }"
                 ]
               }
             }
@@ -208,6 +212,34 @@
               "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
             },
             "url": "{{baseUrl}}/api/auth/refresh"
+          }
+        },
+        {
+          "name": "Change password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const d = pm.response.json().data;",
+                  "if (d && d.accessToken) { pm.collectionVariables.set(\"accessToken\", d.accessToken); pm.collectionVariables.set(\"refreshToken\", d.refreshToken); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Passw0rd!\",\n  \"newPassword\": \"NewPassw0rd!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/change-password"
           }
         },
         {
@@ -255,9 +287,17 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Jane Doe\"\n}"
+              "raw": "{\n  \"name\": \"Youssef Mahmoud\",\n  \"bio\": \"Full-stack developer specializing in NestJS and React\",\n  \"skills\": [\"TypeScript\", \"NestJS\", \"React\"],\n  \"hourlyRate\": 45\n}"
             },
             "url": "{{baseUrl}}/api/users/me"
+          }
+        },
+        {
+          "name": "List active freelancers (for project assignment)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/freelancers?page=1&limit=20"
           }
         },
         {
@@ -266,6 +306,14 @@
             "method": "GET",
             "header": [],
             "url": "{{baseUrl}}/api/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Admin: dashboard stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/admin/stats"
           }
         },
         {

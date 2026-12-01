@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل التشغيل والمناقشة — Member 1 (Auth & System Admin)</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --sec: #f0f2f6;
+      --border: #dfe3eb;
+      --fg: #181c24;
+      --muted: #5a6270;
+      --primary: #4f46e5;
+      --primary-fg: #ffffff;
+      --ok: #059669;
+      --err: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0e14;
+        --card: #121620;
+        --sec: #1a2030;
+        --border: #283044;
+        --fg: #eef2f8;
+        --muted: #94a3b8;
+        --primary: #6366f1;
+        --primary-fg: #ffffff;
+        --ok: #34d399;
+        --err: #fb7185;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 1.8;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .header-divider {
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rules-grid, .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .rules-grid, .two-col { grid-template-columns: 1fr; }
+    }
+    .rule-box {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      padding: 2px 8px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: var(--sec);
+      border: 1px solid var(--border);
+      color: var(--fg);
+    }
+    .ltr-ok { border-color: var(--ok); color: var(--ok); }
+    .ltr-err { border-color: var(--err); color: var(--err); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      cursor: pointer;
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    ul { margin: 8px 0 0; padding-right: 20px; }
+    li { margin-bottom: 6px; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="row-between">
+        <h1>دليل التشغيل والمناقشة — <span class="ltr">Member 1</span></h1>
+        <span class="ltr ltr-ok">Auth & System Admin</span>
+      </div>
+      <p style="margin-bottom: 14px;">
+        خريطة المشروع الكاملة، تشغيل المنصة والاختبارات بضغطة واحدة، خطوات الـ Live Demo، وإجابات أسئلة المناقشة.
+      </p>
+      <div class="rules-grid">
+        <div class="rule-box">
+          <b>1. يشتغل على أي لاب بدون تثبيت (100% Portable):</b><br/>
+          انقل الفولدر كله على فلاشة لأي لاب واضغط <span class="ltr">1_Start_Platform.bat</span> (بيئة <span class="ltr">Node 22 + PostgreSQL 16</span> مدمجة بالكامل جوّه <span class="ltr">04_Portable_Runtime</span>).
+        </div>
+        <div class="rule-box">
+          <b>2. حساب الأدمن الجاهز (Seeded Admin):</b><br/>
+          الإيميل: <span class="ltr">admin@example.com</span> · الباسورد: <span class="ltr">Admin123!</span> (والحسابات العربية التجريبية باسوردها <span class="ltr">Passw0rd!</span>).
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterSec('all', this)">كل الأقسام</button>
+      <button class="tab-btn" onclick="filterSec('run', this)">طرق التشغيل (الـ 2 جاهزين)</button>
+      <button class="tab-btn" onclick="filterSec('map', this)">خريطة ملفات المشروع</button>
+      <button class="tab-btn" onclick="filterSec('demo', this)">خطوات الـ Live Demo</button>
+      <button class="tab-btn" onclick="filterSec('qa', this)">أسئلة المناقشة المتوقعة</button>
+      <button class="tab-btn" onclick="filterSec('team', this)">الربط مع باقي التيم</button>
+    </div>
+
+    <div class="card sec-item" data-cat="run">
+      <div class="row-between header-divider">
+        <h2>طريقتين للتشغيل شغالين معاك 100% (Portable + طريقة GitHub الرسمية)</h2>
+        <span class="ltr">2 Ways to Run</span>
+      </div>
+      <div class="two-col">
+        <div class="rule-box">
+          <b>الطريقة 1 — المحمولة لأي لاب (بدون أوامر ولا تثبيت):</b><br/>
+          انقل الفولدر لأي جهاز واضغط دبل-كليك على:<br/>
+          • <span class="ltr">1_Start_Platform.bat</span> لتشغيل المنصة والداتابيز.<br/>
+          • <span class="ltr">2_Run_Tests.bat</span> لتشغيل الـ 41 اختبار.<br/>
+          • <span class="ltr">3_Stop_Platform.bat</span> للإيقاف.
+        </div>
+        <div class="rule-box">
+          <b>الطريقة 2 — أوامر التيم الرسمية اللي نازلة من GitHub:</b><br/>
+          افتح Terminal جوّه فولدر <span class="ltr">01_Platform_Code</span> وشغّل نفس أوامر الـ README بالمللي:<br/>
+          • <span class="ltr">npm run setup</span> ثم <span class="ltr">psql -U postgres -f infra/postgres/init.sql</span> (أول مرة فقط).<br/>
+          • <span class="ltr">npm run dev</span> لتشغيل كل الخدمات (أو <span class="ltr">npm run dev -- gateway auth user web</span>).<br/>
+          • <span class="ltr">npm test</span> و <span class="ltr">npm run smoke</span> للاختبارات.
+        </div>
+      </div>
+    </div>
+
+    <div class="card sec-item" data-cat="map">
+      <div class="row-between header-divider">
+        <h2>خريطة الملفات الحقيقية جوّه <span class="ltr">01_Platform_Code</span></h2>
+        <span class="ltr">Monorepo Structure</span>
+      </div>
+      <ul>
+        <li><span class="ltr">services/auth-service/</span> ← خدمتك الأولى (Port <span class="ltr">3001</span>، قاعدة <span class="ltr">auth_db</span>): التسجيل، الدخول، تدوير التوكن، وتغيير الباسورد.</li>
+        <li><span class="ltr">services/user-service/</span> ← خدمتك الثانية (Port <span class="ltr">3002</span>، قاعدة <span class="ltr">user_db</span>): البروفايل، دليل الفريلانسرز، وإدارة المستخدمين والإحصائيات للأدمن.</li>
+        <li><span class="ltr">apps/web/src/features/</span> ← صفحات الواجهة بتاعتك (<span class="ltr">auth/</span> للدخول والتسجيل، و<span class="ltr">users/</span> للبروفايل ولوحة الأدمن).</li>
+        <li><span class="ltr">docs/member1-auth-users.md</span> ← توثيقك التقني الكامل ورسمة الـ <span class="ltr">ER Diagram</span> (جاهز للتسليم النهائي).</li>
+        <li><span class="ltr">docs/postman/freelance-platform.postman_collection.json</span> ← ملف Postman المشترك للتيم كله محدّث بكل مساراتك.</li>
+      </ul>
+    </div>
+
+    <div class="card sec-item" data-cat="demo">
+      <div class="row-between header-divider">
+        <h2>سيناريو العرض العملي أمام الدكتور (5 خطوات سريعة)</h2>
+        <span class="ltr">Live Demo</span>
+      </div>
+      <ul>
+        <li><b>1. إنشاء حساب Freelancer:</b> افتح <span class="ltr">/signup</span> ← اختر كارت <span class="ltr">Freelancer</span> ← سجّل حساب جديد ← هيظهرلك إشعار ترحيب تلقائي على الجرس فوق.</li>
+        <li><b>2. البروفايل والمهارات:</b> من <span class="ltr">Profile</span> ضيف نبذة ومهارات وسعر الساعة واحفظ ← شوف شريط الاكتمال <span class="ltr ltr-ok">100%</span> وافتح <span class="ltr">Public Profile</span> لتوضيح إخفاء الإيميل عن العامة.</li>
+        <li><b>3. Security Vault:</b> غيّر الباسورد لتوضيح إعادة التشفير وإلغاء الجلسات القديمة تلقائياً.</li>
+        <li><b>4. لوحة تحكم الأدمن:</b> سجّل خروج وادخل كأدمن (<span class="ltr">admin@example.com</span>) ← افتح <span class="ltr">Users</span> ← اضغط على الكروت الأربعة للفلترة اللحظية ← اضغط <span class="ltr">View</span> لفتح بروفايل أي مستخدم ← جرّب <span class="ltr">Export CSV</span>.</li>
+        <li><b>5. إيقاف الحساب (<span class="ltr">Suspend</span>):</b> اضغط <span class="ltr ltr-err">Suspend</span> على حساب الفريلانسر وجرب تسجل دخول بحسابه ← هيترفض فوراً بـ <span class="ltr ltr-err">403 Account is suspended</span>.</li>
+      </ul>
+    </div>
+
+    <div class="card sec-item" data-cat="qa">
+      <div class="row-between header-divider">
+        <h2>أهم أسئلة المناقشة وإجابتها المختصرة</h2>
+        <span class="ltr">Defense Q&A</span>
+      </div>
+      <ul>
+        <li><b>ليه فصلتوا <span class="ltr">auth_db</span> عن <span class="ltr">user_db</span>؟</b> تطبيقاً لمبدأ <span class="ltr">Database-per-Service</span> لعزل بيانات الباسوردات والتوكنات الحساسة عن بيانات البروفايل، والربط بيتم بنفس الـ <span class="ltr">UUID</span> عبر مسارات <span class="ltr">/internal/*</span> المحمية بـ <span class="ltr">x-internal-secret</span>.</li>
+        <li><b>إزاي الـ JWT شغال مع الـ API Gateway؟</b> <span class="ltr">auth-service</span> بتوقّع التوكن بـ <span class="ltr">HS256</span> وبداخله <span class="ltr">{ sub, role }</span>، والـ Gateway بيتحقق منه مرة واحدة ويمسح أي هيدر مزوّر من العميل ويبعت <span class="ltr">x-user-id</span> و<span class="ltr">x-user-role</span> للخدمات الداخلية.</li>
+        <li><b>إزاي بتمنعوا سرقة الـ Refresh Token؟</b> بنخزن الـ <span class="ltr">SHA-256 Hash</span> فقط في الداتابيز ونعمل <span class="ltr">Token Rotation</span> مع كل تجديد؛ ولو حد حاول يستخدم توكن قديم اتجدد قبل كده بنكتشف السرقة ونقفل كل جلسات المستخدم فوراً.</li>
+      </ul>
+    </div>
+
+    <div class="card sec-item" data-cat="team">
+      <div class="row-between header-divider">
+        <h2>إيه اللي تبلغه لباقي التيم النهاردة؟</h2>
+        <span class="ltr">Team Sync</span>
+      </div>
+      <ul>
+        <li>فولدر المشروع اللي بترفعوه لبعض على Git هو <span class="ltr">01_Platform_Code</span> زي ما هو بالظبط بدون أي لخبطة.</li>
+        <li>قول لـ <b>Member 2 (Projects)</b> يستخدم مسار <span class="ltr">GET /api/users/freelancers?search=&skill=</span> عشان يعرض قائمة الفريلانسرز النشطين وقت تعيين فريلانسر لمشروع، ويستخدم <span class="ltr">GET /internal/users/:id</span> في الـ Backend للتأكد إن الفريلانسر <span class="ltr">active</span>.</li>
+        <li>قول لـ <b>Member 6</b> إن توثيقك ورسمة الـ DB موجودين جاهزين جوّه <span class="ltr">docs/member1-auth-users.md</span> وملف Postman محدّث بالكامل.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function filterSec(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.sec-item').forEach(el => {
+        el.style.display = (cat === 'all' || el.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
