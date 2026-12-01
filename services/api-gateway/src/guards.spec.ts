@@ -2,6 +2,7 @@ import { Role } from '@app/common';
 import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
 import { sign } from 'jsonwebtoken';
 import { JwtAuthGuard, RolesGuard } from './guards';
+import { isRateLimited } from './routes';
 
 process.env.JWT_ACCESS_SECRET = 'test-secret';
 const ctx = (req: any): any => ({ switchToHttp: () => ({ getRequest: () => req }) });
@@ -45,5 +46,15 @@ describe('RolesGuard', () => {
   });
   it('allows any logged-in role on unlisted paths', () => {
     expect(guard.canActivate(ctx({ path: '/api/projects', user: { role: Role.FREELANCER } }))).toBe(true);
+  });
+});
+
+describe('isRateLimited', () => {
+  it('limits only login and signup', () => {
+    expect(isRateLimited('/api/auth/login')).toBe(true);
+    expect(isRateLimited('/api/auth/signup')).toBe(true);
+    expect(isRateLimited('/api/auth/refresh')).toBe(false);
+    expect(isRateLimited('/api/auth/logout')).toBe(false);
+    expect(isRateLimited('/api/notifications')).toBe(false);
   });
 });

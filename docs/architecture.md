@@ -6,7 +6,7 @@ flowchart TB
 
     subgraph gw["API Gateway :3000 (Member 6)"]
         direction TB
-        g1["1. Rate limit /api/auth/*"]
+        g1["1. Rate limit login + signup"]
         g2["2. Strip client x-user-* headers<br/>verify JWT { sub, role }"]
         g3["3. Role rules (ROLE_RULES)"]
         g4["4. Route by prefix, add x-user-id,<br/>x-user-role, x-internal-secret"]

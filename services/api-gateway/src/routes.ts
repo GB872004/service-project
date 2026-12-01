@@ -47,3 +47,6 @@ export const ROLE_RULES: { path: RegExp; roles: Role[] }[] = [
 
 export const isPublic = (method: string, path: string) =>
   PUBLIC_ROUTES.some(([m, re]) => m === method && re.test(path));
+
+/** Only these are rate-limited (AUTH_RATE_LIMIT_PER_MINUTE per IP). */
+export const isRateLimited = (path: string) => /^\/api\/auth\/(login|signup)$/.test(path);
